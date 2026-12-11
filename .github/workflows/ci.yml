@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # a. Установлення залежностей
+      - name: Install dependencies
+        shell: bash
+        run: |
+          echo "=== npm install ===" | tee build.log
+          npm install 2>&1 | tee -a build.log
+
+      # b. Запуск тестів
+      - name: Run tests
+        shell: bash
+        run: |
+          echo "=== npm test ===" | tee -a build.log
+          npm test 2>&1 | tee -a build.log
+
+      # c. Завантаження логу збірки як артефакту
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
