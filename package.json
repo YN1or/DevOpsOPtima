@@ -1,0 +1,9 @@
+{
+  "name": "devops",
+  "version": "1.0.0",
+  "description": "DevOps practice: CI with GitHub Actions",
+  "scripts": {
+    "test": "echo \"Running tests...\" && exit 0"
+  },
+  "license": "MIT"
+}
